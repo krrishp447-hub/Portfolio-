@@ -8,7 +8,7 @@
  */
 
 export const now = {
-  lastUpdated: "September 2026",
+  lastUpdated: "December 2026",
   fields: [
     { label: "Building", value: "This site, and an n8n workflow that files research before I lose it" },
     { label: "Learning", value: "How far an AI agent gets before it needs a human again" },
