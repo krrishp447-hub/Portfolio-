@@ -43,3 +43,6 @@ public/_originals/
 
 .vercel
 .env*
+
+# local design-hook suppressions, not shared
+.impeccable/
