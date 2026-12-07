@@ -29,8 +29,10 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-// TODO: replace with the real domain once deployed, this drives canonical + OG URLs.
-const siteUrl = "https://krishpatil.com";
+// Vercel's production alias for this project; it drives metadataBase, the
+// canonical tag and every OG URL. If a custom domain is ever added, change this
+// first, before the new domain gets indexed under the old canonical.
+const siteUrl = "https://portfolio-vert-theta-eb6ulrbfit.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
