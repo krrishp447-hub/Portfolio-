@@ -49,7 +49,10 @@ export function CassettePlayer() {
   const nudge = (seconds: number) => {
     const el = audio.current;
     if (!el) return;
-    el.currentTime = Math.min(Math.max(el.currentTime + seconds, 0), el.duration || 0);
+    // Clamp to the end only once the duration is known: before metadata lands
+    // it is NaN, and clamping to 0 would make a forward nudge rewind to the start.
+    const end = Number.isFinite(el.duration) ? el.duration : Infinity;
+    el.currentTime = Math.min(Math.max(el.currentTime + seconds, 0), end);
   };
 
   const seek = (value: number) => {

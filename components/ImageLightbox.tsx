@@ -1,10 +1,16 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { Asset } from "@/data/projects";
 
-/** Large view of a single project asset. Escape closes, backdrop click closes. */
+/**
+ * Large view of a single project asset. Escape closes, backdrop click closes.
+ *
+ * Focus is moved in on open and returned to the thumbnail on close, the same
+ * contract CaseStudy keeps; a dialog that leaves focus behind it is a dialog a
+ * keyboard cannot reach or leave.
+ */
 export function ImageLightbox({
   asset,
   onClose,
@@ -12,23 +18,45 @@ export function ImageLightbox({
   asset: Asset | null;
   onClose: () => void;
 }) {
+  const panel = useRef<HTMLDivElement>(null);
+  const open = asset !== null;
+
+  // Reached through a ref because `onClose` is a fresh closure on every parent
+  // render. In the deps it would re-run the effect while the lightbox is open,
+  // and the re-run would recapture `previous` as the panel we just focused,
+  // losing the real thumbnail to return to.
+  const close = useRef(onClose);
   useEffect(() => {
-    if (!asset) return;
+    close.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const previous = document.activeElement as HTMLElement | null;
+    panel.current?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") close.current();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [asset, onClose]);
+
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      previous?.focus();
+    };
+  }, [open]);
 
   return (
     <AnimatePresence>
       {asset && (
         <motion.div
+          ref={panel}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-label={asset.alt}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/90 p-6"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/90 p-6 outline-none"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

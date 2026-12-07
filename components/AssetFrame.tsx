@@ -73,7 +73,8 @@ export function AssetFrame({
             ? "(max-width: 768px) 100vw, 1100px"
             : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
         }
-        priority={priority}
+        // `priority` is deprecated as of Next 16; `preload` is the replacement.
+        preload={priority}
         className="object-cover grayscale transition-[filter,transform] duration-500 group-hover:scale-[1.02] group-hover:grayscale-0"
       />
       {asset.caption && (

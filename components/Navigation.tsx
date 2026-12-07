@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { sections } from "@/data/sections";
 
 /**
@@ -13,6 +13,8 @@ import { sections } from "@/data/sections";
 export function Navigation() {
   const [active, setActive] = useState<string>("me");
   const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -35,6 +37,29 @@ export function Navigation() {
 
   // Close the mobile sheet after a jump, otherwise it covers the destination.
   const close = () => setOpen(false);
+
+  // The two dismissals any open sheet owes: Escape, and a click off it. The ref
+  // sits on the wrapper, which holds the toggle too, so pressing the toggle
+  // counts as inside and its own onClick does the closing instead of this.
+  useEffect(() => {
+    if (!open) return;
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggle.current?.focus(); // Escape must not drop focus into nothing.
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setOpen(false);
+    };
+
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open]);
 
   return (
     <>
@@ -71,8 +96,9 @@ export function Navigation() {
       </nav>
 
       {/* mobile */}
-      <div className="fixed right-4 top-4 z-50 md:hidden">
+      <div ref={wrap} className="fixed right-4 top-4 z-50 md:hidden">
         <button
+          ref={toggle}
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}

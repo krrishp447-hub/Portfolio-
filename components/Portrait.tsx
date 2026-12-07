@@ -54,7 +54,8 @@ export function Portrait() {
         alt={profile.portraitAlt}
         fill
         sizes="(max-width: 1024px) 80vw, 420px"
-        priority
+        // `priority` is deprecated as of Next 16; `preload` is the replacement.
+        preload
         className={`object-cover transition-opacity duration-500 ease-out group-hover:opacity-0 ${hidePlate}`}
       />
 
