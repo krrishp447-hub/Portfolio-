@@ -58,7 +58,12 @@ export function SectionHeader({
             You found this. Why?
           </span>
         )}
-        {aside && !found && <span className="annotation ml-auto pr-4 hidden sm:block">{aside}</span>}
+        {/* The right padding clears the two accent dots; the wider one on md
+            clears the fixed chapter nav, which this rule scrolls past before
+            it pins. */}
+        {aside && !found && (
+          <span className="annotation ml-auto hidden pr-4 sm:block md:pr-28">{aside}</span>
+        )}
       </div>
 
       <RevealText className="display mb-12 mt-8 text-[clamp(2rem,7vw,4.5rem)] uppercase sm:mb-16 md:mb-28">

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { animePanels } from "@/data/anime";
-import { FigureSilhouette, ImpactLines, KatanaSlash, Sunrise } from "./AnimeArt";
+import { CutFrame, RetentionDrop, ShipLoop, ZeroStanding } from "./AnimeArt";
 
 
 /**
@@ -24,11 +24,13 @@ function subscribeMotion(cb: () => void) {
   return () => mq.removeEventListener("change", cb);
 }
 
+// The keys are the `art` values in data/anime.ts, so they stay as they are;
+// only what each one draws has changed.
 const ART = {
-  slash: KatanaSlash,
-  figure: FigureSilhouette,
-  impact: ImpactLines,
-  sunrise: Sunrise,
+  slash: CutFrame,
+  figure: ZeroStanding,
+  impact: RetentionDrop,
+  sunrise: ShipLoop,
 } as const;
 
 export function AnimeFlow() {
