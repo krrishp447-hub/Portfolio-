@@ -9,6 +9,7 @@ import { Hero } from "@/components/Hero";
 import { Navigation } from "@/components/Navigation";
 import { Now } from "@/components/Now";
 import { Petals } from "@/components/Petals";
+import { Poster } from "@/components/Poster";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Stats } from "@/components/Stats";
 import { Work } from "@/components/Work";
@@ -22,6 +23,7 @@ export default function Page() {
       <Petals />
 
       <main id="main">
+        <Poster />
         <Hero />
         <AnimeFlow />
         <Stats />
