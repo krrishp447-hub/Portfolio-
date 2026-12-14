@@ -66,7 +66,9 @@ export function Navigation() {
       {/* desktop */}
       <nav
         aria-label="Sections"
-        className="fixed right-8 top-8 z-50 hidden flex-col gap-1.5 md:flex"
+        // top-20, not top-8: the chapter rule now genuinely sticks at the top
+        // of the viewport, and at top-8 this sat on top of it and its aside.
+        className="fixed right-8 top-20 z-50 hidden flex-col gap-1.5 md:flex"
       >
         {sections.map(({ id, label }) => {
           const isActive = active === id;

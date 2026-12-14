@@ -179,7 +179,7 @@ export function AnimeFlow() {
           return (
             <article key={panel.id} className="anime-panel">
               <div
-                className={`anime-frame grid gap-0 overflow-hidden rounded-2xl border-[3px] border-ink bg-paper-raised md:grid-cols-2 ${
+                className={`anime-frame grid gap-0 bg-paper-raised md:grid-cols-2 ${
                   flip ? "md:[&>*:first-child]:order-2" : ""
                 }`}
               >

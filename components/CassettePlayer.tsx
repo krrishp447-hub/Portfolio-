@@ -77,7 +77,7 @@ export function CassettePlayer() {
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-14">
         {/* ---------------- the deck ---------------- */}
         <div className="lg:sticky lg:top-8 lg:self-start">
-          <div className="rounded-lg border border-ink bg-ink p-5 text-paper shadow-[6px_6px_0_0_var(--line)]">
+          <div className="rounded-lg border border-ink bg-ink p-5 text-paper">
             {/* window */}
             <div className="rounded-sm border border-paper/25 bg-paper/5 p-4">
               <div className="flex items-center justify-between gap-4">

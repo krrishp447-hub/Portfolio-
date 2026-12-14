@@ -32,9 +32,10 @@
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  /* --font-mochiy is set directly by next/font in layout.tsx and read by anime
-     mode below. It is deliberately not redeclared here, because a token of the
-     same name would shadow the one next/font provides. */
+  /* --font-mochiy is set directly by next/font in layout.tsx and read by the
+     poster label treatment below and by the title card's own labels. It is
+     deliberately not redeclared here, because a token of the same name would
+     shadow the one next/font provides. */
 }
 
 html {
@@ -72,7 +73,11 @@ body {
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  /* `clip`, never `hidden`. Both stop sideways overflow, but `overflow-x:
+     hidden` computes the other axis to `auto`, which makes the body a scroll
+     container and kills `position: sticky` everywhere inside it. That is what
+     stopped the chapter rules sticking; `clip` creates no scroll container. */
+  overflow-x: clip;
 }
 
 ::selection {
@@ -189,214 +194,110 @@ html[data-cursor="custom"] * {
 }
 
 /* ---------------------------------------------------------------------------
-   The manga treatment: screentone, panel frames, speed lines and impact type.
-   Every colour was checked against WCAG AA on its own surface; fun is not a
-   reason to stop being readable.
+   The poster treatment: flat paper, hairline rules that end in accent dots,
+   and type doing the work that frames used to do.
+
+   This replaced a manga pass (screentone, framed cells, impact lettering,
+   speed lines). One piece of it is worth recording, because it was a bug
+   rather than a style: every section carried `overflow: hidden`, which makes
+   a section its own scroll container and silently stops `position: sticky`
+   working anywhere inside it. The chapter rules and the sticky tape deck
+   never actually stuck. If a section ever needs clipping, `overflow-x: clip`
+   does it without creating that container.
 --------------------------------------------------------------------------- */
-/* Screentone. One fixed layer of dots over the whole page, the way a manga
-   panel gets its shading. Fixed so it does not repaint on scroll. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-  opacity: 0.18;
-  background-image: radial-gradient(var(--ink) 1px, transparent 1.2px);
-  background-size: 11px 11px;
-}
 
-@media (min-width: 48rem) {
-  body::before {
-    opacity: 0.22;
-    background-size: 8px 8px;
-  }
-}
-
-/* Manga panels: each section becomes a framed cell with a hard offset shadow. */
-main > section {
-  position: relative;
-  z-index: 2;
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  margin: 0 8px 12px;
-  box-shadow: 4px 4px 0 0 var(--accent);
-  overflow: hidden;
-}
-
-@media (min-width: 48rem) {
+/* Sections are plain paper. Each one is marked by its chapter rule rather
+   than boxed, so the page reads as a printed sequence, not a stack of cards. */
+/* Layered, every rule of it. Unlayered CSS beats Tailwind's utilities layer
+   whatever the source order, so an unlayered `.poster-rule { position:
+   relative }` silently overrode the `sticky` utility on the very element that
+   needed it, and the chapter rules went back to not sticking. Inside
+   @layer components the utilities win again, which is the rule this file sets
+   out at the top. */
+@layer components {
+  /* Sections are plain paper. Each one is marked by its chapter rule rather
+     than boxed, so the page reads as a printed sequence, not a stack of cards. */
   main > section {
-    border-width: 3px;
-    border-radius: 18px;
-    margin: 0 12px 20px;
-    box-shadow: 8px 8px 0 0 var(--accent);
+    position: relative;
   }
-}
 
-/* Impact lettering. The heavy face plus a hard offset is most of the look. */
-.display {
-  font-family: var(--font-mochiy), var(--font-display);
-  letter-spacing: 0;
-  /* Mochiy sits taller in its em box than Space Grotesk; 0.95 crops it. */
-  line-height: 1.08;
-}
-
-/* Shadow only on headings. At body size it reads as a double image, not impact. */
-h1.display,
-h2.display,
-h3.display {
-  text-shadow: 2px 2px 0 var(--accent);
-}
-
-/* On the inverted panel the accent shadow muddies white text, so drop it. */
-.bg-ink h2.display {
-  text-shadow: none;
-}
-
-.editorial {
-  font-style: italic;
-}
-
-/* Speed lines behind the hero, radiating from the top left.
-   Desktop only: a repeating conic gradient under a radial mask is the heaviest
-   paint on the page, and it buys nothing on a small screen. */
-@media (min-width: 48rem) {
-#hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.16;
-  background: repeating-conic-gradient(
-    from 0deg at 18% 28%,
-    var(--accent) 0deg 0.7deg,
-    transparent 0.7deg 5deg
-  );
-  mask-image: radial-gradient(circle at 18% 28%, transparent 22%, #000 62%);
-}
-}
-
-/* Chunky, pressable buttons: bigger type in the display face, a hard offset,
-   and a real press on click. */
-.meta.rounded-full {
-  font-family: var(--font-mochiy), var(--font-display);
-  font-size: 0.82rem;
-  /* Keeps every pill at or above the 44px touch target minimum. */
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  letter-spacing: 0.05em;
-  border-width: 2px;
-  border-color: var(--ink);
-  box-shadow: 4px 4px 0 0 var(--ink);
-  transition:
-    transform 0.12s ease,
-    box-shadow 0.12s ease;
-}
-
-.meta.rounded-full:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 6px 6px 0 0 var(--ink);
-}
-
-.meta.rounded-full:active {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 0 var(--ink);
-}
-
-/* The primary CTA goes accent-on-ink-text, which is the loudest readable pair
-   in this palette at 5.1:1. */
-.meta.rounded-full.bg-ink {
-  background-color: var(--accent);
-  color: var(--ink);
-}
-
-/* The secondary sits on paper so it still reads as the quieter option. */
-.meta.rounded-full.border-line {
-  background-color: var(--paper-raised);
-  color: var(--ink);
-}
-
-
-/* Falling petals. */
-.anime-petals {
-  position: fixed;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.anime-petals span {
-  position: absolute;
-  top: -6vh;
-  width: 12px;
-  height: 12px;
-  background: var(--accent);
-  border-radius: 12px 0 12px 0;
-  opacity: 0.75;
-  animation-name: petal-fall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-@keyframes petal-fall {
-  from {
-    transform: translateY(-10vh) rotate(0deg);
+  /* Display type carries the poster: heavier and tighter than the base,
+     because with the frames gone it is the only thing holding a section
+     together. */
+  .display {
+    font-weight: 700;
+    letter-spacing: -0.035em;
   }
-  to {
-    transform: translateY(110vh) rotate(540deg);
+
+  /* The poster rule. A hairline terminating in accent dots, the device the
+     title card uses between its corner labels. `position` is deliberately not
+     set here: the element carries its own (`sticky` on a chapter rule), and
+     any positioned box anchors the two dots. */
+  .poster-rule {
+    border-bottom: 1px solid var(--line);
   }
-}
 
-@media (max-width: 47.99rem) {
-  .anime-petals span:nth-child(2n) {
-    display: none;
+  .poster-rule::before,
+  .poster-rule::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .anime-petals {
-    display: none;
+  .poster-rule::before {
+    left: 0;
   }
-}
 
-/* The anime panel sequence. It only ever renders in anime mode, so these rules
-   are unconditional; the component is what gates them. */
-.anime-flow {
-  position: relative;
-  z-index: 2;
-  border: 3px solid var(--ink);
-  border-radius: 18px;
-  margin: 0 12px 20px;
-  box-shadow: 8px 8px 0 0 var(--accent);
-  overflow: hidden;
-}
+  .poster-rule::after {
+    right: 0;
+  }
 
-.anime-frame {
-  box-shadow: 3px 3px 0 0 var(--ink);
-  will-change: transform;
-}
+  /* Chapter markers in the poster's label voice: Mochiy caps in the darker
+     accent. The bright accent is for dots and fills only, never small text. */
+  .poster-label {
+    font-family: var(--font-mochiy), var(--font-display);
+    color: var(--accent-ink);
+    letter-spacing: 0.08em;
+  }
 
-@media (min-width: 48rem) {
+  /* Pills, flat. The min-height is load-bearing: it is the only thing keeping
+     every CTA at the 44px touch-target minimum. Colours come from the markup's
+     own utilities, which is why nothing here sets one. */
+  .meta.rounded-full {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    letter-spacing: 0.08em;
+  }
+
+  /* The panel sequence keeps every class name it had. `.anime-panel`,
+     `.anime-frame`, `.anime-caption` and the `.fx-*` hooks are the selectors
+     the GSAP timeline queries, so renaming them would leave the animation
+     running against nothing. Only the look changes: flat panels divided by a
+     hairline instead of framed cells with a hard shadow. */
   .anime-frame {
-    box-shadow: 6px 6px 0 0 var(--ink);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    will-change: transform;
   }
-}
 
-/* Gutter between the art cell and the caption, the way a panel edge reads. */
-.anime-frame > *:first-child {
-  border-bottom: 3px solid var(--ink);
-}
-
-@media (min-width: 768px) {
   .anime-frame > *:first-child {
-    border-bottom: 0;
-    border-right: 3px solid var(--ink);
+    border-bottom: 1px solid var(--line);
   }
-  .anime-frame.md\:\[\&\>\*\:first-child\]\:order-2 > *:first-child {
-    border-right: 0;
-    border-left: 3px solid var(--ink);
+
+  @media (min-width: 768px) {
+    .anime-frame > *:first-child {
+      border-bottom: 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .anime-frame.md\:\[\&\>\*\:first-child\]\:order-2 > *:first-child {
+      border-right: 0;
+      border-left: 1px solid var(--line);
+    }
   }
 }

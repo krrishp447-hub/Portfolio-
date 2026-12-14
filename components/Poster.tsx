@@ -1105,11 +1105,13 @@ const POSTER_CSS = `
 .pst-strip{display:block;height:100%;width:auto;max-width:none;animation:pst-marq 5s linear infinite;will-change:transform}
 .pst-strip[data-dir="r"]{animation-name:pst-marq-r}
 
-.pst-corner{position:absolute;top:0;width:clamp(64px,15cqmin,168px);height:clamp(64px,15cqmin,168px);margin:0;padding:0;border:0;background:none;cursor:pointer;z-index:4}
-.pst-corner-l{left:0}
-.pst-corner-r{right:0}
+.pst-corner{position:absolute;width:clamp(64px,15cqmin,168px);height:clamp(64px,15cqmin,168px);margin:0;padding:0;border:0;background:none;cursor:pointer;z-index:4}
+.pst-corner-l{left:0;top:0}
+/* Diagonally opposite, not the top-right corner: the chapter nav is fixed
+   there at every width, so a top-right mark only ever sat half-under it. */
+.pst-corner-r{right:0;bottom:0}
 .pst-corner svg{display:block;width:100%;height:100%;max-width:none;overflow:visible}
-.pst-corner-r svg{transform:scaleX(-1)}
+.pst-corner-r svg{transform:scale(-1,-1)}
 .pst-corner:hover .pst-pips{transform:rotate(-8deg)}
 .pst-pips{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .pst-pips.is-rolled{animation:pst-dice .6s cubic-bezier(.3,1.4,.5,1)}
@@ -1123,12 +1125,6 @@ const POSTER_CSS = `
 
 @container (max-aspect-ratio: 9/10){
 .pst-poster{left:2%;width:96%;top:12%;height:66%}
-/* The mobile nav pill is fixed to the same corner and sits above this, so the
-   right die would only ever be half-visible under it. The left one still
-   rolls; this follows the petals and speed lines in dropping decoration
-   rather than crowding a small screen. display:none also takes it out of the
-   tab order, so no one lands on a control they cannot see. */
-.pst-corner-r{display:none}
 }
 
 @keyframes pst-roll{
@@ -1153,7 +1149,7 @@ const POSTER_CSS = `
 @keyframes pst-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 @keyframes pst-pop{from{transform:scale(0) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
 @keyframes pst-corner-l{from{transform:translate(-70%,-70%)}to{transform:translate(0,0)}}
-@keyframes pst-corner-r{from{transform:translate(70%,-70%)}to{transform:translate(0,0)}}
+@keyframes pst-corner-r{from{transform:translate(70%,70%)}to{transform:translate(0,0)}}
 @keyframes pst-sign{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(0deg)}}
 @keyframes pst-dice{from{transform:rotate(-360deg) scale(.4)}to{transform:rotate(0deg) scale(1)}}
 @keyframes pst-row-in{from{transform:translateX(35%);opacity:0}to{transform:translateX(0);opacity:1}}

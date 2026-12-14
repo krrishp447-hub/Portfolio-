@@ -8,7 +8,6 @@ import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Navigation } from "@/components/Navigation";
 import { Now } from "@/components/Now";
-import { Petals } from "@/components/Petals";
 import { Poster } from "@/components/Poster";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Stats } from "@/components/Stats";
@@ -20,7 +19,6 @@ export default function Page() {
       <SmoothScroll />
       <CustomCursor />
       <Navigation />
-      <Petals />
 
       <main id="main">
         <Poster />
