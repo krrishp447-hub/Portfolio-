@@ -8,7 +8,7 @@
 
 export type Experiment = {
   title: string;
-  status: "running" | "demo" | "prototype" | "idea";
+  status: "running" | "prototype" | "idea";
   stack: string[];
   description: string;
   flow: string[];
@@ -17,7 +17,7 @@ export type Experiment = {
 };
 
 export const buildIntro =
-  "I like understanding how things work, then making them work better. This is not software engineering, it’s what happens when a repetitive content problem meets an afternoon and too much curiosity.";
+  "I like understanding how things work, then making them work better. The automations here started with a repetitive content problem, a free afternoon and too much curiosity.";
 
 export const experiments: Experiment[] = [
   {
@@ -31,24 +31,6 @@ export const experiments: Experiment[] = [
       label: "Source on GitHub",
       href: "https://github.com/krrishp447-hub/seo-aeo-automation-agent",
     },
-  },
-  {
-    title: "Legacy 28",
-    status: "demo",
-    stack: ["Next.js", "Vercel"],
-    description:
-      "Front-end build for a streetwear and apparel manufacturer, pitched around doing cutting, sewing, printing and finishing under one roof.",
-    flow: ["Brief", "Design", "Build", "Ship"],
-    link: { label: "Open the site", href: "https://legacy28.vercel.app/" },
-  },
-  {
-    title: "Rekindle for Men",
-    status: "demo",
-    stack: ["Next.js", "Vercel"],
-    description:
-      "A landing page for a men's supplement brand. One page, one job: get the proposition across and send people to the next step.",
-    flow: ["Brief", "Copy", "Build", "Ship"],
-    link: { label: "Open the site", href: "https://rekindle-for-men-landing.vercel.app/" },
   },
   {
     title: "AI content workflow",

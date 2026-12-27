@@ -36,14 +36,14 @@ const siteUrl = "https://portfolio-vert-theta-eb6ulrbfit.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Krish Patil: Content × Research × Technology",
+  title: "Krish Patil | Content strategist and researcher, Mumbai",
   description:
-    "Krish Patil is a Mumbai-based content researcher and strategist exploring the intersection of content, research, technology and AI.",
+    "Krish Patil researches, scripts and runs YouTube and Instagram content in Mumbai. 400,000+ views so far. See the videos, sites and case studies.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Krish Patil: Content × Research × Technology",
+    title: "Krish Patil | Content strategist and researcher, Mumbai",
     description:
-      "Krish Patil is a Mumbai-based content researcher and strategist exploring the intersection of content, research, technology and AI.",
+      "Krish Patil researches, scripts and runs YouTube and Instagram content in Mumbai. 400,000+ views so far. See the videos, sites and case studies.",
     url: siteUrl,
     siteName: "Krish Patil",
     locale: "en_IN",
@@ -51,9 +51,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Krish Patil: Content × Research × Technology",
+    title: "Krish Patil | Content strategist and researcher, Mumbai",
     description:
-      "Mumbai-based content researcher and strategist working across content, research, technology and AI.",
+      "YouTube and Instagram content, researched, scripted and run from Mumbai. 400,000+ views so far.",
   },
   robots: { index: true, follow: true },
 };

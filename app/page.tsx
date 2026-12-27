@@ -1,11 +1,10 @@
 import { About } from "@/components/About";
-import { AnimeFlow } from "@/components/AnimeFlow";
+import { Archive } from "@/components/Archive";
 import { Brain } from "@/components/Brain";
 import { Build } from "@/components/Build";
 import { Contact } from "@/components/Contact";
 import { CustomCursor } from "@/components/CustomCursor";
 import { Footer } from "@/components/Footer";
-import { Hero } from "@/components/Hero";
 import { Navigation } from "@/components/Navigation";
 import { Now } from "@/components/Now";
 import { Petals } from "@/components/Petals";
@@ -23,14 +22,14 @@ export default function Page() {
       <Petals />
 
       <main id="main">
+        {/* Land, see the work, believe it, then everything for the curious. */}
         <Poster />
-        <Hero />
-        <AnimeFlow />
+        <Work />
         <Stats />
         <About />
-        <Work />
-        <Brain />
         <Build />
+        <Archive />
+        <Brain />
         <Now />
         <Contact />
       </main>

@@ -11,7 +11,7 @@ import { sections } from "@/data/sections";
  * heights. Links are plain anchors so the URL updates and the back button works.
  */
 export function Navigation() {
-  const [active, setActive] = useState<string>("me");
+  const [active, setActive] = useState<string>("");
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -66,7 +66,7 @@ export function Navigation() {
       {/* desktop */}
       <nav
         aria-label="Sections"
-        className="fixed right-8 top-8 z-50 hidden flex-col gap-1.5 md:flex"
+        className="fixed right-8 top-8 z-50 hidden flex-col gap-1.5 rounded-xl border-2 border-ink bg-paper-raised py-2 pl-3 pr-1 md:flex"
       >
         {sections.map(({ id, label }) => {
           const isActive = active === id;

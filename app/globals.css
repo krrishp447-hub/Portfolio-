@@ -72,7 +72,8 @@ body {
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes body a scroll container and kills sticky. */
+  overflow-x: clip;
 }
 
 ::selection {
@@ -221,7 +222,15 @@ main > section {
   border-radius: 12px;
   margin: 0 8px 12px;
   box-shadow: 4px 4px 0 0 var(--accent);
-  overflow: hidden;
+  /* clip, not hidden: same rounded crop, but the sticky chapter rules inside
+     keep tracking the viewport instead of this box. */
+  overflow: clip;
+}
+
+/* The z-index above traps an open overlay under the fixed nav (z-50), so the
+   panel that owns the overlay rises for as long as it is open. */
+main > section:has([role="dialog"]) {
+  z-index: 60;
 }
 
 @media (min-width: 48rem) {
@@ -255,26 +264,6 @@ h3.display {
 
 .editorial {
   font-style: italic;
-}
-
-/* Speed lines behind the hero, radiating from the top left.
-   Desktop only: a repeating conic gradient under a radial mask is the heaviest
-   paint on the page, and it buys nothing on a small screen. */
-@media (min-width: 48rem) {
-#hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.16;
-  background: repeating-conic-gradient(
-    from 0deg at 18% 28%,
-    var(--accent) 0deg 0.7deg,
-    transparent 0.7deg 5deg
-  );
-  mask-image: radial-gradient(circle at 18% 28%, transparent 22%, #000 62%);
-}
 }
 
 /* Chunky, pressable buttons: bigger type in the display face, a hard offset,
@@ -359,44 +348,5 @@ h3.display {
 @media (prefers-reduced-motion: reduce) {
   .anime-petals {
     display: none;
-  }
-}
-
-/* The anime panel sequence. It only ever renders in anime mode, so these rules
-   are unconditional; the component is what gates them. */
-.anime-flow {
-  position: relative;
-  z-index: 2;
-  border: 3px solid var(--ink);
-  border-radius: 18px;
-  margin: 0 12px 20px;
-  box-shadow: 8px 8px 0 0 var(--accent);
-  overflow: hidden;
-}
-
-.anime-frame {
-  box-shadow: 3px 3px 0 0 var(--ink);
-  will-change: transform;
-}
-
-@media (min-width: 48rem) {
-  .anime-frame {
-    box-shadow: 6px 6px 0 0 var(--ink);
-  }
-}
-
-/* Gutter between the art cell and the caption, the way a panel edge reads. */
-.anime-frame > *:first-child {
-  border-bottom: 3px solid var(--ink);
-}
-
-@media (min-width: 768px) {
-  .anime-frame > *:first-child {
-    border-bottom: 0;
-    border-right: 3px solid var(--ink);
-  }
-  .anime-frame.md\:\[\&\>\*\:first-child\]\:order-2 > *:first-child {
-    border-right: 0;
-    border-left: 3px solid var(--ink);
   }
 }

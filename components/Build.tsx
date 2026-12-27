@@ -4,7 +4,6 @@ import { SectionHeader } from "./SectionHeader";
 
 const statusLabel = {
   running: "In use",
-  demo: "Live demo",
   prototype: "Prototype",
   idea: "Not built yet",
 } as const;
@@ -13,7 +12,7 @@ export function Build() {
   return (
     <section id="build" className="scroll-mt-16 px-5 py-20 sm:px-6 sm:py-28 md:px-12 md:py-52">
       <SectionHeader
-        num="04"
+        num="03"
         label="Build"
         heading="Sometimes I get bored and build things."
         aside="Experiments"
@@ -32,11 +31,7 @@ export function Build() {
               <div className="border-t border-line py-7">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <h3 className="display text-[clamp(1.2rem,3vw,1.75rem)] uppercase">{e.title}</h3>
-                  <span
-                    className={`meta ${
-                      e.status === "running" || e.status === "demo" ? "text-accent-ink" : ""
-                    }`}
-                  >
+                  <span className={`meta ${e.status === "running" ? "text-accent-ink" : ""}`}>
                     {statusLabel[e.status]}
                   </span>
                 </div>

@@ -14,8 +14,7 @@
  * panel border and hard accent shadow come free from `main > section`, so
  * nothing here draws its own frame.
  *
- * The figure is a MASCOT, deliberately not a likeness. The real portrait lives
- * in Hero, where the hover swap earns it. Drawing a recognisable Krish from a
+ * The figure is a MASCOT, deliberately not a likeness. Drawing a recognisable Krish from a
  * cartoon rig would be a fabricated likeness, which the content rule forbids.
  *
  * Interaction: hover a letter to re-roll it, hover or click the mascot to make
@@ -24,7 +23,7 @@
  */
 
 import * as React from "react";
-import { profile, tags } from "@/data/profile";
+import { profile } from "@/data/profile";
 
 /* ---------------------------------------------------------------------------
    Glyphs. Monoline condensed capitals drawn as centre-line paths and stroked
@@ -289,7 +288,7 @@ function useScramble(text: string, startAt: number, token: number, active: boole
 // these arrays would be new objects every render and defeat every useMemo below.
 const LEFT: [string, string] = ["P", "F"];
 const RIGHT: [string, string] = ["RT", "LIO"];
-const ROLES: [string, string] = [tags[0], tags[5]];
+const ROLES: [string, string] = ["Researcher", "Builder"];
 
 export type PosterProps = {
   /** Top-left label. */
@@ -329,7 +328,8 @@ export function Poster({
   signature,
   greeting = "Hello!",
   intro = true,
-  height = "clamp(520px, 86svh, 900px)",
+  // The vw cap stops a phone stretching the panel far taller than its lockup.
+  height = "clamp(460px, min(86svh, 150vw), 900px)",
   className = "",
 }: PosterProps) {
   const uid = React.useId().replace(/:/g, "");
@@ -579,10 +579,11 @@ export function Poster({
       onPointerDown={onDown}
     >
       <style>{POSTER_CSS}</style>
-      {/* Not an <h1>: Hero owns the page's only one. */}
-      <p className="sr-only">
-        {title}. {name}, {roles.filter(Boolean).join(" and ")}, {place}.
-      </p>
+      {/* The page's only <h1>. The drawn headline is invisible to screen readers
+          and search engines, so the name has to be stated here. */}
+      <h1 className="sr-only">
+        {name}, {roles.filter(Boolean).join(" and ")}, {place}. {title}.
+      </h1>
 
       <div className="pst-stage" key={run}>
         <svg className="pst-poster" viewBox={"0 0 " + L.width + " " + L.height} preserveAspectRatio="xMidYMid meet">
@@ -610,7 +611,9 @@ export function Poster({
           </g>
 
           <g className="pst-par-char">
-            <svg x={charLeft} y={605 - 600 * k} width={460 * k} height={600 * k} viewBox="0 0 460 600" overflow="hidden">
+            {/* Clips him at the baseline. Wider than the 460 rig, because the
+                hand swings past its right edge mid-wave. */}
+            <svg x={charLeft} y={605 - 600 * k} width={620 * k} height={600 * k} viewBox="0 0 620 600" overflow="hidden">
               <g
                 className={"pst-char" + (waving ? " is-waving" : "")}
                 role="button"
@@ -1052,9 +1055,9 @@ function Mascot({ shirtId, headRef }: { shirtId: string; headRef: React.Ref<SVGG
    intro at runtime on top of that.
 --------------------------------------------------------------------------- */
 const POSTER_CSS = `
-.pst-root{position:relative;width:100%;overflow:hidden;background:var(--paper);color:var(--ink);container-type:size;isolation:isolate;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.pst-root{position:relative;overflow:hidden;background:var(--paper);color:var(--ink);container-type:size;isolation:isolate;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .pst-stage{position:absolute;inset:0}
-.pst-poster{position:absolute;left:3%;top:10%;width:94%;height:70%;max-width:none;overflow:visible;z-index:2}
+.pst-poster{position:absolute;left:3%;top:7%;width:94%;height:77%;max-width:none;overflow:visible;z-index:2}
 .pst-label{font-family:var(--font-mochiy),var(--font-display);font-weight:400;letter-spacing:.04em;fill:var(--accent-ink)}
 .pst-bubble-text{fill:var(--ink);font-size:26px}
 .pst-par-letters{transform:translate(calc(var(--pst-mx,0) * -14px),calc(var(--pst-my,0) * -8px));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -1107,9 +1110,9 @@ const POSTER_CSS = `
 
 .pst-corner{position:absolute;top:0;width:clamp(64px,15cqmin,168px);height:clamp(64px,15cqmin,168px);margin:0;padding:0;border:0;background:none;cursor:pointer;z-index:4}
 .pst-corner-l{left:0}
-.pst-corner-r{right:0}
+.pst-corner-r{right:0;top:auto;bottom:0}
 .pst-corner svg{display:block;width:100%;height:100%;max-width:none;overflow:visible}
-.pst-corner-r svg{transform:scaleX(-1)}
+.pst-corner-r svg{transform:scale(-1,-1)}
 .pst-corner:hover .pst-pips{transform:rotate(-8deg)}
 .pst-pips{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .pst-pips.is-rolled{animation:pst-dice .6s cubic-bezier(.3,1.4,.5,1)}
@@ -1123,12 +1126,6 @@ const POSTER_CSS = `
 
 @container (max-aspect-ratio: 9/10){
 .pst-poster{left:2%;width:96%;top:12%;height:66%}
-/* The mobile nav pill is fixed to the same corner and sits above this, so the
-   right die would only ever be half-visible under it. The left one still
-   rolls; this follows the petals and speed lines in dropping decoration
-   rather than crowding a small screen. display:none also takes it out of the
-   tab order, so no one lands on a control they cannot see. */
-.pst-corner-r{display:none}
 }
 
 @keyframes pst-roll{
@@ -1153,7 +1150,7 @@ const POSTER_CSS = `
 @keyframes pst-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 @keyframes pst-pop{from{transform:scale(0) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
 @keyframes pst-corner-l{from{transform:translate(-70%,-70%)}to{transform:translate(0,0)}}
-@keyframes pst-corner-r{from{transform:translate(70%,-70%)}to{transform:translate(0,0)}}
+@keyframes pst-corner-r{from{transform:translate(70%,70%)}to{transform:translate(0,0)}}
 @keyframes pst-sign{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(0deg)}}
 @keyframes pst-dice{from{transform:rotate(-360deg) scale(.4)}to{transform:rotate(0deg) scale(1)}}
 @keyframes pst-row-in{from{transform:translateX(35%);opacity:0}to{transform:translateX(0);opacity:1}}

@@ -21,10 +21,10 @@ export function Now() {
         </RevealText>
       </div>
 
-      <dl className="grid gap-px border-t border-paper/20 sm:grid-cols-2">
+      <dl className="border-t border-paper/20 md:grid md:grid-cols-3 md:gap-x-10">
         {now.fields.map((f, i) => (
           <Reveal key={f.label} delay={i * 0.05}>
-            <div className="border-b border-paper/20 py-6 sm:pr-8">
+            <div className="border-b border-paper/20 py-6 md:border-b-0">
               <dt className="meta text-paper/60">{f.label}</dt>
               <dd
                 className={`display mt-2 text-[clamp(1.1rem,2.6vw,1.6rem)] ${

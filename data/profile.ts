@@ -11,7 +11,7 @@ export const profile = {
   positioning: "Content × Research × Technology",
   line: "A researcher who makes things.",
   intro:
-    "I work across content, research, digital strategy and technology, exploring how ideas can be turned into useful things.",
+    "I research, script and run video content for YouTube and Instagram, and build small sites and automations on the side.",
   location: "Mumbai, India",
   status: "Currently exploring AI × Content × Systems",
   /** The illustrated portrait, shown by default. Empty renders the placeholder frame. */
@@ -32,16 +32,26 @@ export const socials = [
   { label: "Instagram", href: "", display: "[ADD LINK]" },
 ] as const;
 
+export const emailHref = socials[0].href;
+
 /**
- * Proof numbers. Every figure below is résumé-verified.
+ * True for a [BRACKETED PLACEHOLDER] on the live site. Placeholders stay loud
+ * while developing, as the content rule wants, but a visitor never meets one.
+ */
+export const hidden = (text: string) =>
+  process.env.NODE_ENV === "production" && text.startsWith("[");
+
+/**
+ * Proof numbers, résumé-verified, except Ek Sur, which Krish updated in
+ * December 2026 (the résumé PDF still says 300+).
  * Note: 400K+ is the verified view count, do not round it up to 500K.
- * Note: 2.5+ years counts from the first content role (Dec 2023).
+ * Note: 3 years counts from the first content role (Dec 2023).
  */
 export const stats = [
   { value: "400K+", label: "Views across YouTube & Instagram", note: "Across multiple handles" },
   { value: "₹1L+", label: "Cumulative conversion value", note: "On ₹50K+/mo Meta ad budgets" },
-  { value: "2.5+", label: "Years around content", note: "Research, strategy, operations" },
-  { value: "AI + AUTO", label: "Systems & experiments", note: "Workflows, agents, pipelines" },
+  { value: "5K+", label: "Subscribers on Ek Sur", note: "Devotional music on YouTube" },
+  { value: "3", label: "Years in content", note: "Since December 2023" },
 ];
 
 export const about = {
@@ -49,7 +59,9 @@ export const about = {
   paragraphs: [
     "I’m Krish.",
     "I work somewhere between content, research and technology.",
-    "I’ve worked across writing, research, content operations, YouTube, digital campaigns and strategy. Over time, I’ve become increasingly interested in what happens behind the content: how ideas are researched, how systems are built, how people respond, and how the whole process can be made better.",
+    "I started in December 2023 as a copywriter in the founder’s office at Ep.Log Media. Since then I’ve researched, scripted and run content for Gen S Life, going from intern to Content Manager.",
+    "These days I’m more curious about what happens behind the content: how an idea gets researched, why people stop watching, and which parts of the job a machine can take over.",
+    "I speak English, Hindi and Marathi.",
   ],
   rhythm: [
     "Sometimes I write.",
@@ -59,26 +71,7 @@ export const about = {
   ],
 };
 
-export const identityCard = {
-  Name: ["Krish Patil"],
-  Based: ["Mumbai, India"],
-  "Working with": ["Content", "Research", "Strategy", "Technology"],
-  "Curious about": ["AI", "Media", "People", "Systems", "Technology"],
-  Languages: ["English", "Hindi", "Marathi"],
-};
-
-/** Fragments of identity, not job titles. */
-export const tags = [
-  "Researcher",
-  "Writer",
-  "Strategist",
-  "Creator",
-  "Experimenter",
-  "Builder",
-  "Curious person",
-];
-
 export const contact = {
   heading: "Have something interesting?",
-  body: "If you’re building something interesting, researching something weird, or just want to talk about an idea, say hello.",
+  body: "If you’re growing a channel, researching something weird, or just want to talk about an idea, email me.",
 };

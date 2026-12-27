@@ -52,7 +52,7 @@ export function AssetFrame({
         type: "button",
         "data-cursor": "view",
         onClick: () => onOpen?.(asset),
-        "aria-label": `View larger: ${asset.caption ?? asset.alt}`,
+        "aria-label": `${asset.video ? "Play" : "View larger"}: ${asset.caption ?? asset.alt}`,
       } as const);
 
   return (
@@ -75,8 +75,13 @@ export function AssetFrame({
         }
         // `priority` is deprecated as of Next 16; `preload` is the replacement.
         preload={priority}
-        className="object-cover grayscale transition-[filter,transform] duration-500 group-hover:scale-[1.02] group-hover:grayscale-0"
+        className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
       />
+      {asset.video && (
+        <span className="meta absolute left-3 top-3 rounded-md border-2 border-ink bg-paper-raised px-2.5 py-1 text-ink">
+          Play
+        </span>
+      )}
       {asset.caption && (
         <span className="annotation absolute inset-x-0 bottom-0 bg-paper/85 px-2 py-1.5 opacity-0 transition-opacity group-hover:opacity-100">
           {asset.caption}

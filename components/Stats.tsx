@@ -1,6 +1,6 @@
 "use client";
 
-import { stats } from "@/data/profile";
+import { emailHref, stats } from "@/data/profile";
 import { RevealGroup, revealChild } from "./Reveal";
 import { RevealText } from "./RevealText";
 import { motion } from "motion/react";
@@ -28,6 +28,16 @@ export function Stats() {
           </motion.div>
         ))}
       </RevealGroup>
+
+      {/* The moment the numbers land is the moment to offer the next step. */}
+      <div className="mt-14 flex flex-wrap gap-3">
+        <a href={emailHref} className="meta rounded-full border bg-ink px-6 py-3.5">
+          Email me →
+        </a>
+        <a href="/resume.pdf" target="_blank" rel="noreferrer" className="meta rounded-full border border-line px-6 py-3.5">
+          Résumé ↗
+        </a>
+      </div>
     </section>
   );
 }

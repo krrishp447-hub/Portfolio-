@@ -12,9 +12,6 @@ export const now = {
   fields: [
     { label: "Building", value: "This site, and an n8n workflow that files research before I lose it" },
     { label: "Learning", value: "How far an AI agent gets before it needs a human again" },
-    { label: "Reading", value: "Too many open tabs about the creator economy" },
-    { label: "Listening to", value: "The audio stories I helped make, checking they still hold up" },
     { label: "Thinking about", value: "Why retention drops in the same place in almost every video" },
-    { label: "Current obsession", value: "Automating the parts of content ops nobody enjoys" },
   ],
 };

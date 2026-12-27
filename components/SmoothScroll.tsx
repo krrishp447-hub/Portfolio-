@@ -14,15 +14,8 @@ function subscribe(cb: () => void) {
 /**
  * Scroll damping, the heavy glide you get on Apple product pages.
  *
- * Lenis rather than GSAP's ScrollSmoother, despite GSAP already being here:
- * ScrollSmoother animates a transform on a content wrapper, and a transformed
- * ancestor breaks `position: sticky` and `position: fixed` inside it. That
- * would take out the sticky chapter rules and the sticky tape deck. Lenis
- * damps the real scroll position instead, so sticky keeps working.
- *
- * Renders nothing. It drives scrolling and wires ScrollTrigger to it, which is
- * required or the manga panel timelines would read a scroll position that no
- * longer matches what is on screen.
+ * Lenis damps the real scroll position rather than transforming a wrapper, so
+ * `position: sticky` and `position: fixed` keep working inside the page.
  *
  * Off entirely under reduced motion. Overriding someone's scroll physics when
  * they have asked the OS for less motion is exactly the case the setting exists
@@ -42,14 +35,8 @@ export function SmoothScroll() {
     let cancelled = false;
 
     (async () => {
-      const [{ default: Lenis }, { gsap }, { ScrollTrigger }] = await Promise.all([
-        import("lenis"),
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
+      const { default: Lenis } = await import("lenis");
       if (cancelled) return;
-
-      gsap.registerPlugin(ScrollTrigger);
 
       const lenis = new Lenis({
         // Roughly a second to settle: long enough to feel weighted, short
@@ -62,26 +49,14 @@ export function SmoothScroll() {
         syncTouch: false,
         // Jumps from the chapter nav glide instead of teleporting.
         anchors: true,
+        autoRaf: true,
       });
-
-      // ScrollTrigger must recompute on every damped frame, not just native ones.
-      lenis.on("scroll", ScrollTrigger.update);
-
-      const tick = (time: number) => lenis.raf(time * 1000);
-      gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
-
-      // Panel triggers may already exist; make them re-measure against Lenis.
-      ScrollTrigger.refresh();
 
       // Overlays need to be able to stop the page behind them.
       registerScrollEngine(lenis);
 
       cleanup = () => {
         registerScrollEngine(null);
-        lenis.off("scroll", ScrollTrigger.update);
-        gsap.ticker.remove(tick);
-        gsap.ticker.lagSmoothing(500, 33);
         lenis.destroy();
       };
     })();

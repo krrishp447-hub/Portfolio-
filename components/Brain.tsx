@@ -21,7 +21,7 @@ export function Brain() {
       style={{ ["--section-bg" as string]: "var(--paper-sunk)" }}
     >
       <SectionHeader
-        num="03"
+        num="04"
         label="Brain"
         heading="Things currently occupying my brain."
         aside="Open questions"

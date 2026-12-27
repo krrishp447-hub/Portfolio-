@@ -67,18 +67,30 @@ export function ImageLightbox({
             type="button"
             onClick={onClose}
             className="meta fixed right-6 top-6 text-paper"
-            aria-label="Close image"
+            aria-label="Close"
           >
             Close ✕
           </button>
 
           <figure className="max-h-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={asset.src}
-              alt={asset.alt}
-              className="max-h-[80vh] w-auto object-contain"
-            />
+            {asset.video ? (
+              <video
+                src={asset.video}
+                poster={asset.src}
+                aria-label={asset.alt}
+                controls
+                autoPlay
+                playsInline
+                className="aspect-[9/16] h-[80vh] max-w-full bg-black object-contain"
+              />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={asset.src}
+                alt={asset.alt}
+                className="max-h-[80vh] w-auto object-contain"
+              />
+            )}
             {asset.caption && (
               <figcaption className="annotation mt-3 text-paper">{asset.caption}</figcaption>
             )}

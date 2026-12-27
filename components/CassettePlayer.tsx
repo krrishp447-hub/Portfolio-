@@ -13,9 +13,8 @@ import { archiveUrl, stories, type Story } from "@/data/audio";
  * input underneath, so it works on a keyboard and reads correctly to a screen
  * reader; the cassette is styling, not a custom widget.
  *
- * Only tapes with a local MP3 are racked. The last slot is a demo tape linking
- * to the full archive in Drive, so the rest of the stories are one click away
- * without 15 dead shells cluttering the rack.
+ * Only a few tapes are racked. The last slot is a demo tape linking to the full
+ * archive in Drive, so the rest of the stories are one click away.
  */
 export function CassettePlayer() {
   const audio = useRef<HTMLAudioElement>(null);
@@ -25,8 +24,8 @@ export function CassettePlayer() {
   const [duration, setDuration] = useState(0);
   const [loading, setLoading] = useState(false);
 
-  // A rack of 29 is a wall, not a selection. The demo tape carries the rest.
-  const racked = stories.filter((s) => s.local).slice(0, 8);
+  // Three whole stories (no parts or alt takes); the demo tape carries the rest.
+  const racked = stories.filter((s) => s.local && !s.note).slice(0, 3);
 
   // Load and play whenever a different tape is selected.
   useEffect(() => {
@@ -76,7 +75,7 @@ export function CassettePlayer() {
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-14">
         {/* ---------------- the deck ---------------- */}
-        <div className="lg:sticky lg:top-8 lg:self-start">
+        <div className="lg:sticky lg:top-20 lg:self-start">
           <div className="rounded-lg border border-ink bg-ink p-5 text-paper shadow-[6px_6px_0_0_var(--line)]">
             {/* window */}
             <div className="rounded-sm border border-paper/25 bg-paper/5 p-4">
@@ -142,7 +141,7 @@ export function CassettePlayer() {
         </div>
 
         {/* ---------------- the rack ---------------- */}
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid content-start gap-3 sm:grid-cols-2">
           {racked.map((s) => {
             const isCurrent = current?.slug === s.slug;
             return (

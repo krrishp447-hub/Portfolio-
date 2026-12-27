@@ -1,9 +1,8 @@
 /**
  * Work chapters.
  *
- * `layout` drives the editorial composition so projects do NOT read as
- * identical cards: 'wide' = full-bleed horizontal, 'panel' = tall vertical,
- * 'type' = typographic composition.
+ * The first outcome is the headline on the card, so put the strongest first.
+ * Each study has its own link to share: /#work/<slug>.
  *
  * Assets were pulled from Krish’s Drive portfolio and filed by the brand actually
  * visible in each image, the three Instagram grids turned out to belong to three
@@ -16,6 +15,8 @@
 export type Asset = {
   src: string;
   alt: string;
+  /** An .mp4 that plays in the large view; `src` is then its cover. */
+  video?: string;
   caption?: string;
   /** Overrides the layout’s default aspect ratio, set it to the source’s own shape to avoid a bad crop. */
   ratio?: string;
@@ -29,7 +30,6 @@ export type Project = {
   slug: string;
   title: string;
   year: string;
-  layout: "wide" | "panel" | "type";
   categories: string[];
   description: string;
   context: string;
@@ -46,9 +46,6 @@ export type Project = {
    */
   embeds?: { url: string; title: string }[];
   assets: Asset[];
-  /** Frames drawn when `assets` runs out, keeps the composition intact while gaps remain. */
-  placeholderFrames: number;
-  placeholderHint: string;
 };
 
 export const projects: Project[] = [
@@ -56,10 +53,9 @@ export const projects: Project[] = [
     slug: "gen-s-life",
     title: "Gen S Life",
     year: "2024 to now",
-    layout: "wide",
     categories: ["Content", "YouTube", "Digital", "Strategy", "Meta Ads"],
     description:
-      "A content and digital ecosystem focused on building useful, accessible experiences and content for an older audience.",
+      "YouTube, Instagram and Meta ads for an older Indian audience. I scripted a how-to series on apps like Paytm and Zoom, and produced the brand films.",
     context:
       "An audience most content strategy ignores. Older viewers are usually treated as an afterthought, served the same formats as everyone else, at the same pace, with the same assumptions about what is obvious.",
     problem:
@@ -68,16 +64,16 @@ export const projects: Project[] = [
       "Owned end-to-end content flow across YouTube and Instagram, planning through to publishing.",
       "Ran Meta (Facebook & Instagram) ad campaigns on monthly budgets of ₹50,000+.",
       "Wrote a 16-part how-to script series teaching digital tasks step by step: Paytm, net banking, Zoom, Google Maps, Amazon, Ola, MakeMyTrip, Zomato, the App Store, Instagram Reels.",
-      "Scripted and produced brand films (Ambulance, Family SOS, Yoga) and promos for recurring formats: Karaoke, Funtakshari, Kitabi, Weekend Adda.",
-      "Led a content team, aligning strategy with execution against audience-retention metrics.",
+      "Scripted and produced brand films (Ambulance, Family SOS, Yoga) and promos for recurring formats: Karaoke, Funtakshari, Kitabi, Weekend Adda, Dance Fitness.",
+      "Led the content team, with audience retention as the measure.",
       "Planned and coordinated online and offline events, including museum walks and community meetups.",
       "Grew from intern to Content Manager across four roles, including a freelance stretch while working elsewhere.",
     ],
     outcomes: [
-      "400,000+ views across the YouTube and Instagram handles managed.",
+      "400,000+ views across the YouTube and Instagram handles I managed.",
       "₹1 lakh+ cumulative conversion value from Meta campaigns.",
       "1.4x ROAS on the Meta campaigns.",
-      "500+ new subscribers onto the platform.",
+      "500+ new subscribers to the platform.",
     ],
     learnings:
       "Writing instructions for someone who is not fluent in an interface teaches you what 'obvious' actually costs. Nothing sharpens content like an audience that will simply stop if a step is missing.",
@@ -91,58 +87,69 @@ export const projects: Project[] = [
       },
       {
         src: "/work/gen-s-life/film-ambulance.jpg",
+        video: "/work/gen-s-life/film-ambulance.mp4",
         ratio: "9/16",
         alt: "Still from the Gen S Life Ambulance brand film",
         caption: "Ambulance film",
       },
       {
         src: "/work/gen-s-life/film-family-sos.jpg",
+        video: "/work/gen-s-life/film-family-sos.mp4",
         ratio: "9/16",
         alt: "Still from the Gen S Life Family SOS brand film",
         caption: "Family SOS film",
       },
       {
         src: "/work/gen-s-life/film-yoga.jpg",
+        video: "/work/gen-s-life/film-yoga.mp4",
         ratio: "9/16",
         alt: "Still from the Gen S Life Yoga film",
         caption: "Yoga film",
       },
       {
         src: "/work/gen-s-life/promo-karaoke.jpg",
+        video: "/work/gen-s-life/promo-karaoke.mp4",
         ratio: "9/16",
         alt: "Still from the Karaoke format promo",
         caption: "Karaoke promo",
       },
       {
         src: "/work/gen-s-life/promo-funtakshari.jpg",
+        video: "/work/gen-s-life/promo-funtakshari.mp4",
         ratio: "9/16",
         alt: "Still from the Funtakshari format promo",
         caption: "Funtakshari promo",
       },
       {
         src: "/work/gen-s-life/promo-kitabi.jpg",
+        video: "/work/gen-s-life/promo-kitabi.mp4",
         ratio: "9/16",
         alt: "Still from the Kitabi format promo",
         caption: "Kitabi promo",
       },
       {
         src: "/work/gen-s-life/promo-weekend-adda.jpg",
+        video: "/work/gen-s-life/promo-weekend-adda.mp4",
         ratio: "9/16",
         alt: "Still from the Weekend Adda format promo",
         caption: "Weekend Adda promo",
       },
+      {
+        src: "/work/gen-s-life/promo-dance-fitness.jpg",
+        video: "/work/gen-s-life/promo-dance-fitness.mp4",
+        ratio: "9/16",
+        alt: "Still from the Dance Fitness format promo",
+        caption: "Dance Fitness promo",
+      },
     ],
-    placeholderFrames: 8,
-    placeholderHint: "campaign material · analytics",
   },
   {
     slug: "ek-sur",
     title: "Ek Sur",
     year: "2025",
-    layout: "panel",
     categories: ["YouTube", "Content", "Music", "Thumbnail strategy"],
     description:
-      "A devotional music channel taken from zero, covering bhajans, Gurbani, Sufi, Marathi abhang and gospel. A test of whether retention-led decisions beat publishing volume.",
+      "A devotional music channel covering bhajans, Gurbani, Sufi, Marathi abhang and gospel. I bet on holding viewers longer over publishing more often.",
     context:
       "A brand-new YouTube channel with no audience, no back catalogue and no algorithmic history to inherit, built around performances from singers across faiths and generations.",
     problem:
@@ -153,8 +160,8 @@ export const projects: Project[] = [
       "Ran content end to end: planning, publishing, and reading the response.",
     ],
     outcomes: [
-      "300+ subscribers in 2.5 months, from zero.",
-      "1,000+ watch hours in the same 2.5 months.",
+      "5,000+ subscribers, from zero.",
+      "1,000+ watch hours in the first 2.5 months.",
       "[ADD VERIFIED RESULT]: best-performing format and its retention curve",
     ],
     learnings:
@@ -214,14 +221,11 @@ export const projects: Project[] = [
         href: "https://www.youtube.com/watch?v=d6Xe52S2_bk",
       },
     ],
-    placeholderFrames: 7,
-    placeholderHint: "thumbnails · growth data",
   },
   {
     slug: "theboredmonkey",
     title: "TheBoredMonkey",
     year: "2026",
-    layout: "type",
     categories: ["Social media", "Strategy", "Short-form", "Research"],
     description:
       "Short-form business and founder content, cut from long-form interviews. Built around finding the moment worth clipping.",
@@ -230,14 +234,14 @@ export const projects: Project[] = [
     problem:
       "When the format is commodity, the only remaining variables are which moment you choose, how you frame it, and when you post it.",
     work: [
-      "Created and managed content across social handles to build brand presence and engagement.",
-      "Scripted content ideas and developed visualization concepts for production.",
-      "Ran pre-production workflows and coordinated across teams for delivery.",
-      "Used content analysis to identify high-performing posting times and formats, improving organic reach.",
-      "Built audience-segmented campaigns informed by competitive research.",
+      "Created and managed content across the social handles.",
+      "Wrote the scripts and visual concepts that went into production.",
+      "Ran pre-production and coordinated the teams through to delivery.",
+      "Analysed past posts to find the times and formats that reached the most people.",
+      "Researched competitors, then built campaigns for separate audience segments.",
     ],
     outcomes: [
-      "Improved organic reach through posting-time and format analysis.",
+      "Improved organic reach by changing when we posted and in which formats.",
     ],
     learnings:
       "In a commodity format, the edit is the strategy. Picking the right thirty seconds out of an hour is a research problem disguised as a production one.",
@@ -273,7 +277,5 @@ export const projects: Project[] = [
         span: true,
       },
     ],
-    placeholderFrames: 2,
-    placeholderHint: "analytics · campaign material",
   },
 ];

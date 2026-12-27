@@ -12,7 +12,7 @@ production request too. This shrinks the sources to something sane once:
   * nothing is kept larger than it is ever displayed
   * quality 82, which is visually indistinguishable here
 
-Requires ffmpeg. Originals are moved to public/_originals so nothing is lost.
+Requires ffmpeg. Originals are moved to _originals so nothing is lost.
 """
 
 import os
@@ -21,7 +21,7 @@ import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.join(ROOT, "public", "work")
-KEEP = os.path.join(ROOT, "public", "_originals")
+KEEP = os.path.join(ROOT, "_originals")
 
 # filename pattern -> (max width, max height)
 LIMITS = {

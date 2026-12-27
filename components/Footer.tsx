@@ -1,4 +1,4 @@
-import { profile, socials } from "@/data/profile";
+import { hidden, profile, socials } from "@/data/profile";
 import { RevealText } from "./RevealText";
 
 export function Footer() {
@@ -14,7 +14,7 @@ export function Footer() {
           <p className="text-sm text-ink-muted">{profile.location}</p>
         </div>
 
-        {socials.map((s) => (
+        {socials.filter((s) => !hidden(s.display)).map((s) => (
           <div key={s.label}>
             <p className="meta mb-2">{s.label}</p>
             {s.href ? (

@@ -29,8 +29,10 @@ export function SectionHeader({
   const found = clicks >= 3;
 
   return (
-    <header className="mb-12 sm:mb-16 md:mb-28">
-      <div className="sticky top-0 z-20 flex items-baseline gap-4 border-b border-line bg-[var(--section-bg,var(--paper))] pb-3 pt-4 backdrop-blur-[2px]">
+    // A fragment, not a <header>: sticky releases at the end of its parent, so
+    // the rule has to be a direct child of the section to last the chapter.
+    <>
+      <div className="sticky top-0 z-20 -mx-5 flex items-baseline gap-4 border-b border-line bg-[var(--section-bg,var(--paper))] px-5 pb-3 pt-4 backdrop-blur-[2px] sm:-mx-6 sm:px-6 md:-mx-12 md:pl-12 md:pr-44">
         <button
           type="button"
           onClick={() => setClicks((c) => c + 1)}
@@ -47,9 +49,9 @@ export function SectionHeader({
         {aside && !found && <span className="annotation ml-auto hidden sm:block">{aside}</span>}
       </div>
 
-      <RevealText className="display mt-8 text-[clamp(2rem,7vw,4.5rem)] uppercase">
+      <RevealText className="display mb-12 mt-8 text-[clamp(2rem,7vw,4.5rem)] uppercase sm:mb-16 md:mb-28">
         {heading}
       </RevealText>
-    </header>
+    </>
   );
 }
