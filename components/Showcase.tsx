@@ -53,6 +53,7 @@ export function Showcase() {
         })}
       </div>
 
+      <div>
       <ul className={`grid content-start gap-x-4 gap-y-7 ${columns(group)}`}>
         {group.items.map((item) => (
           <li key={item.url ?? item.image}>
@@ -60,6 +61,18 @@ export function Showcase() {
           </li>
         ))}
       </ul>
+      {group.link && (
+        <a
+          href={group.link.href}
+          target="_blank"
+          rel="noreferrer"
+          data-cursor="open"
+          className="mt-8 inline-block border-b border-accent-ink pb-0.5 text-[0.95rem] text-accent-ink"
+        >
+          {group.link.label} ↗
+        </a>
+      )}
+      </div>
 
       <ImageLightbox asset={still} onClose={() => setStill(null)} />
     </div>
@@ -67,7 +80,7 @@ export function Showcase() {
 }
 
 function columns({ shape, items }: ShowcaseGroup) {
-  if (shape === "tall") return "grid-cols-2 sm:grid-cols-4";
+  if (shape === "tall") return items.length === 3 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2 sm:grid-cols-4";
   return items.length > 4 ? "grid-cols-2 sm:grid-cols-3" : "sm:grid-cols-2";
 }
 
@@ -126,7 +139,7 @@ function Tile({
             src={cover}
             alt=""
             fill
-            sizes={shape === "tall" ? "(max-width: 640px) 50vw, 240px" : "(max-width: 640px) 100vw, 480px"}
+            sizes={shape === "tall" ? "(max-width: 640px) 50vw, 300px" : "(max-width: 640px) 100vw, 480px"}
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (

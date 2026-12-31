@@ -26,10 +26,23 @@ export type ShowcaseGroup = {
   name: string;
   about: string;
   shape: "tall" | "wide";
+  /** The client's own page, linked under their pieces. */
+  link?: { label: string; href: string };
   items: ShowcaseItem[];
 };
 
 export const showcase: ShowcaseGroup[] = [
+  {
+    name: "HEED India",
+    about: "Featured: HEED India Champs, a kabaddi reel series",
+    shape: "tall",
+    link: { label: "@heedindia.ngo on Instagram", href: "https://www.instagram.com/heedindia.ngo/" },
+    items: [
+      { title: "Deepa Burte, the coach behind the team", url: "https://www.instagram.com/reel/DeRhXj9sbsW/", image: "/work/heed-india/deepa-burte.jpg" },
+      { title: "Drusti Kombekar, beyond the game", url: "https://www.instagram.com/reel/DeHexb9BHX9/", image: "/work/heed-india/drusti-kombekar.jpg" },
+      { title: "Shalaka Bhardekar, finding kabaddi", url: "https://www.instagram.com/reel/Dd9TzcNxkk2/", image: "/work/heed-india/shalaka-bhardekar.jpg" },
+    ],
+  },
   {
     name: "Gen S Life",
     about: "Brand films and event promos",
@@ -76,6 +89,7 @@ export const showcase: ShowcaseGroup[] = [
     items: [
       { title: "Tanmay Bhat on the real reason behind instant popularity", url: "https://www.instagram.com/p/DVEAIe2iBeg/", image: "/work/theboredmonkey/reel-tanmay-bhat.jpg" },
       { title: "Why the best salespeople get called shameless", url: "https://www.instagram.com/p/DVqmmFnCEH6/", image: "/work/theboredmonkey/reel-shameless.jpg" },
+      { title: "Valentine’s Day 2026, the brands that got it right", url: "https://www.instagram.com/reel/DUszWONiKzm/", image: "/work/theboredmonkey/reel-valentines.jpg" },
     ],
   },
   {
