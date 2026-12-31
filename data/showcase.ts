@@ -60,12 +60,17 @@ export const showcase: ShowcaseGroup[] = [
   },
   {
     name: "Ek Sur",
-    about: "Devotional music on YouTube",
+    about: "The channel's most viewed videos",
     shape: "wide",
+    link: { label: "@Ek_Sur on YouTube", href: "https://www.youtube.com/@Ek_Sur" },
+    // Most viewed first, as of December 2026.
     items: [
-      { title: "Koi Kahe Krishna Koi Kahe Shankar", url: "https://www.youtube.com/watch?v=afFXCvhmq0Y" },
-      { title: "Allah Ke Bande", url: "https://www.youtube.com/watch?v=LvKH8IAyE9g" },
-      { title: "Across The Bridge, Christmas special", url: "https://www.youtube.com/watch?v=tqzTfyhSD7c" },
+      { title: "Chadta Suraj Dheere Dheere", url: "https://www.youtube.com/watch?v=KlHZmZKn1kU" },
+      { title: "Aye Hai Sabke Baapa", url: "https://www.youtube.com/watch?v=mBlA7ydGDh4" },
+      { title: "Jago Jago Hare Tripurari", url: "https://www.youtube.com/watch?v=7j3TF78ApCs" },
+      { title: "Payoji Maine Ram Ratan Dhan Payo", url: "https://www.youtube.com/watch?v=Td6CCLTNr4E" },
+      { title: "Saas Saas Simro Gobind", url: "https://www.youtube.com/watch?v=ZvurR_GX3EQ" },
+      { title: "Anandmayi Chaitanyamayi, one-hour loop", url: "https://www.youtube.com/watch?v=Z7_mr5QORgE" },
     ],
   },
   {

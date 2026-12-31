@@ -43,14 +43,14 @@ export const hidden = (text: string) =>
 
 /**
  * Proof numbers, résumé-verified, except Ek Sur, which Krish updated in
- * December 2026 (the résumé PDF still says 300+).
+ * December 2026 (channel showed 4.25K).
  * Note: 400K+ is the verified view count, do not round it up to 500K.
  * Note: 3 years counts from the first content role (Dec 2023).
  */
 export const stats = [
   { value: "400K+", label: "Views across YouTube & Instagram", note: "Across multiple handles" },
   { value: "₹1L+", label: "Cumulative conversion value", note: "On ₹50K+/mo Meta ad budgets" },
-  { value: "5K+", label: "Subscribers on Ek Sur", note: "Devotional music on YouTube" },
+  { value: "4,200+", label: "Subscribers on Ek Sur", note: "Devotional music on YouTube" },
   { value: "3", label: "Years in content", note: "Since December 2023" },
 ];
 
