@@ -160,7 +160,7 @@ export const projects: Project[] = [
       "Ran content end to end: planning, publishing, and reading the response.",
     ],
     outcomes: [
-      "4,200+ subscribers.",
+      "4,200+ subscribers, from zero.",
       "1,000+ watch hours in the first 2.5 months.",
       "[ADD VERIFIED RESULT]: best-performing format and its retention curve",
     ],

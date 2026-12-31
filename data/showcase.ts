@@ -34,7 +34,7 @@ export type ShowcaseGroup = {
 export const showcase: ShowcaseGroup[] = [
   {
     name: "HEED India",
-    about: "Featured: HEED India Champs, a kabaddi reel series",
+    about: "Social media (Instagram, LinkedIn), email marketing and website management",
     shape: "tall",
     link: { label: "@heedindia.ngo on Instagram", href: "https://www.instagram.com/heedindia.ngo/" },
     items: [
